@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Week 4 Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { --max: 960px; --pad: 16px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, Arial, sans-serif; line-height: 1.5; }
+    header { background: #111; color: #fff; padding: 24px; }
+    main { max-width: var(--max); margin: 0 auto; padding: var(--pad); }
+    .card {
+      border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin: 16px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    button { padding: 10px 16px; border-radius: 8px; border: 1px solid #333; cursor: pointer; }
+    .notice { padding: 8px 12px; border-left: 4px solid #0070f3; background: #f3f8ff; }
+    footer { padding: 24px; text-align: center; color: #666; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Week 4 – Git & GitHub Workflow Demo</h1>
+    <p class="notice">This page is deployed on GitHub Pages. Share this URL for grading.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Interactive Bit</h2>
+      <p>Click the button to toggle the message.</p>
+      <button id="toggleBtn">Toggle</button>
+      <p id="msg" style="display:none; margin-top:12px;">Hello from Week 4! ✅</p>
+    </section>
+
+    <section class="card">
+      <h2>Notes from the Lecture</h2>
+      <ul>
+        <li>Created repository <code>is250-demos</code>.</li>
+        <li>Enabled GitHub Pages (main branch, root).</li>
+        <li>Committed <code>week4-demo.html</code> to the root.</li>
+        <li>Submitted the live URL instead of the repo link.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>&copy; <span id="year"></span> – Week 4 Demo</small>
+  </footer>
+
+  <script>
+    const y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+
+    const btn = document.getElementById('toggleBtn');
+    const msg = document.getElementById('msg');
+    if (btn && msg) {
+      btn.addEventListener('click', () => {
+        msg.style.display = (msg.style.display === 'none') ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
+
